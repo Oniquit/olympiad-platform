@@ -29,7 +29,7 @@
 
 ## Ссылка на видео
 
-https://vkvideo.ru/video-235881300_456239017
+https://vkvideo.ru/video-235881300_456239017?list=ln-Bx5RBdnFRXcd5mZxF4
 
 ## Установка и запуск
 

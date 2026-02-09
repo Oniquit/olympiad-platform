@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Платформа для подготовки к олимпиадам</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <i class="fas fa-brain"></i>
+                <span>Платформа для подготовки к олимпиадам</span>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="#" onclick="showSection('home')">Главная</a>
+                <a href="#" onclick="showSection('training')">Тренировка</a>
+                <a href="#" onclick="showSection('pvp')">Соревнования</a>
+                <a href="#" onclick="showSection('stats')">Аналитика</a>
+                <a href="#" onclick="showSection('admin')" id="adminLink" style="display:none;">Администрирование</a>
+            </div>
+            <div class="nav-user" id="userPanel">
+                <button onclick="showSection('login')">Войти</button>
+                <button onclick="showSection('register')">Регистрация</button>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <section id="home" class="section active">
+                <div class="hero">
+                    <h1>Платформа для подготовки к олимпиадам</h1>
+                    <p>Тренируйтесь, соревнуйтесь и отслеживайте прогресс в подготовке к олимпиадам по физике, математике и информатике</p>
+                    <div class="hero-buttons">
+                        <button onclick="showSection('training')">Начать тренировку</button>
+                        <button onclick="showSection('pvp')">Найти соперника</button>
+                    </div>
+                </div>
+                <div class="features">
+                    <div class="feature-card">
+                        <i class="fas fa-database"></i>
+                        <h3>Банк олимпиадных задач</h3>
+                        <p>Задачи ВсОШ, ОММО, Ломоносов, Физтех и другие</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-gamepad"></i>
+                        <h3>PvP Соревнования</h3>
+                        <p>Рейтинговые бои с системой Elo (3 задачи за матч)</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>Детальная аналитика</h3>
+                        <p>Графики прогресса и рекомендации</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-user-graduate"></i>
+                        <h3>Адаптивное обучение</h3>
+                        <p>Индивидуальный подбор задач</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="login" class="section">
+                <div class="auth-form">
+                    <h2>Вход в систему</h2>
+                    <div class="form-group">
+                        <input type="text" id="loginUsername" placeholder="Имя пользователя">
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="loginPassword" placeholder="Пароль">
+                    </div>
+                    <button onclick="login()">Войти</button>
+                    <p class="auth-link">Нет аккаунта? <a href="#" onclick="showSection('register')">Зарегистрируйтесь</a></p>
+                </div>
+            </section>
+
+            <section id="register" class="section">
+                <div class="auth-form">
+                    <h2>Регистрация</h2>
+                    <div class="form-group">
+                        <input type="text" id="regUsername" placeholder="Имя пользователя">
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="regEmail" placeholder="Email">
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="regPassword" placeholder="Пароль">
+                    </div>
+                    <button onclick="register()">Зарегистрироваться</button>
+                    <p class="auth-link">Уже есть аккаунт? <a href="#" onclick="showSection('login')">Войдите</a></p>
+                </div>
+            </section>
+
+            <section id="training" class="section">
+                <h2>Тренировка</h2>
+                <div class="training-controls">
+                    <select id="subjectFilter">
+                        <option value="">Все предметы</option>
+                        <option value="Физика">Физика</option>
+                        <option value="Математика">Математика</option>
+                        <option value="Информатика">Информатика</option>
+                    </select>
+                    <select id="difficultyFilter">
+                        <option value="">Любая сложность</option>
+                        <option value="1">1 - Начальный</option>
+                        <option value="3">3 - Базовый</option>
+                        <option value="5">5 - Средний</option>
+                        <option value="7">7 - Продвинутый</option>
+                        <option value="9">9 - Олимпиадный</option>
+                    </select>
+                    <select id="olympiadFilter">
+                        <option value="">Все олимпиады</option>
+                        <option value="vosh">ВсОШ</option>
+                        <option value="ommo">ОММО</option>
+                        <option value="lomonosov">Ломоносов</option>
+                        <option value="phystech">Физтех</option>
+                        <option value="other">Другие</option>
+                    </select>
+                    <button onclick="loadProblems()">Поиск</button>
+                </div>
+                <div id="problemsList" class="problems-list"></div>
+                <div id="problemView" class="problem-view" style="display:none;">
+                    <button onclick="backToProblems()">← Назад к списку</button>
+                    <div class="problem-header">
+                        <h3 id="problemTitle"></h3>
+                        <div class="problem-meta" id="problemMeta"></div>
+                    </div>
+                    <div class="problem-description" id="problemDescription"></div>
+                    <div class="solution-area">
+                        <textarea id="answerInput" placeholder="Введите ваш ответ или решение..."></textarea>
+                        <button onclick="submitSolution()">Отправить решение</button>
+                    </div>
+                    <div id="result" class="result"></div>
+                </div>
+            </section>
+
+            <section id="pvp" class="section">
+                <h2>PvP Соревнования (3 задачи за матч)</h2>
+                <div id="pvpLobby">
+                    <div class="pvp-info">
+                        <div class="rating-info">
+                            <p>Ваш рейтинг: <span id="userRating">1000</span></p>
+                            <p>Место в рейтинге: <span id="userRank">-</span></p>
+                        </div>
+                        <div class="queue-controls">
+                            <button onclick="joinQueue()" id="joinQueueBtn">Найти соперника</button>
+                            <button onclick="leaveQueue()" id="leaveQueueBtn" style="display:none;">Покинуть очередь</button>
+                        </div>
+                        <div class="match-history">
+                            <h4>Последние матчи:</h4>
+                            <div id="recentMatches"></div>
+                        </div>
+                    </div>
+                    <div id="queueStatus" class="queue-status"></div>
+                    <div id="matchArea" class="match-area" style="display:none;">
+                        <div class="match-header">
+                            <h3>Противник: <span id="opponentName"></span> (<span id="opponentRating"></span>)</h3>
+                            <div class="match-timer" id="matchTimer">15:00</div>
+                        </div>
+                        <div id="matchProblems" class="match-problems"></div>
+                        <div class="match-controls">
+                            <button onclick="submitMatchAnswers()">Отправить все ответы</button>
+                            <p class="match-hint"><i class="fas fa-info-circle"></i> У вас есть 15 минут, чтобы решить 3 задачи</p>
+                        </div>
+                        <div id="matchStatus" class="match-status"></div>
+                        <div id="matchResults" class="match-results"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="stats" class="section">
+                <h2>Аналитика прогресса</h2>
+                <div id="statsContent">
+                    <div class="stats-summary">
+                        <div class="stat-card">
+                            <h4>Всего решено</h4>
+                            <p id="totalSolved">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4>Правильных ответов</h4>
+                            <p id="correctAnswers">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4>Точность</h4>
+                            <p id="accuracy">0%</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4>Текущий рейтинг</h4>
+                            <p id="currentRating">1000</p>
+                        </div>
+                    </div>
+                    <div class="charts-grid">
+                        <div class="chart-container">
+                            <h4>Правильные ответы по предметам</h4>
+                            <canvas id="subjectChart"></canvas>
+                        </div>
+                        <div class="chart-container">
+                            <h4>Прогресс по сложности</h4>
+                            <canvas id="difficultyChart"></canvas>
+                        </div>
+                        <div class="chart-container">
+                            <h4>Распределение по темам</h4>
+                            <canvas id="topicChart"></canvas>
+                        </div>
+                        <div class="chart-container">
+                            <h4>Прогресс во времени</h4>
+                            <canvas id="progressChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="recommendations">
+                        <h4>Рекомендации для вас:</h4>
+                        <div id="recommendationsList"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="admin" class="section">
+                <h2>Административная панель</h2>
+                <div class="admin-tabs">
+                    <button onclick="showAdminTab('dashboard')">Дашборд</button>
+                    <button onclick="showAdminTab('problems')">Задачи</button>
+                    <button onclick="showAdminTab('users')">Пользователи</button>
+                    <button onclick="showAdminTab('matches')">Матчи</button>
+                    <button onclick="showAdminTab('import')">Импорт/Экспорт</button>
+                    <button onclick="showAdminTab('system')">Система</button>
+                </div>
+
+                <div id="adminDashboard" class="admin-tab">
+                    <div class="admin-stats">
+                        <div class="admin-stat">
+                            <h4>Всего пользователей</h4>
+                            <p id="totalUsers">0</p>
+                        </div>
+                        <div class="admin-stat">
+                            <h4>Активных сегодня</h4>
+                            <p id="activeToday">0</p>
+                        </div>
+                        <div class="admin-stat">
+                            <h4>Всего задач</h4>
+                            <p id="totalProblems">0</p>
+                        </div>
+                        <div class="admin-stat">
+                            <h4>Всего матчей</h4>
+                            <p id="totalMatches">0</p>
+                        </div>
+                    </div>
+                    <canvas id="adminActivityChart"></canvas>
+                </div>
+
+                <div id="adminProblems" class="admin-tab" style="display:none;">
+                    <div class="admin-toolbar">
+                        <button onclick="showAddProblemForm()">Добавить задачу</button>
+                        <button onclick="exportProblems()">Экспорт в CSV</button>
+                        <button onclick="showImportForm()">Импорт из CSV</button>
+                    </div>
+                    <div id="addProblemForm" style="display:none; margin-top:20px;">
+                        <div class="form-row">
+                            <input type="text" id="newTitle" placeholder="Название задачи" style="flex:2;">
+                            <select id="newSubject" style="flex:1;">
+                                <option value="Физика">Физика</option>
+                                <option value="Математика">Математика</option>
+                                <option value="Информатика">Информатика</option>
+                            </select>
+                            <input type="text" id="newOlympiad" placeholder="Олимпиада" style="flex:1;">
+                        </div>
+                        <textarea id="newDescription" placeholder="Условие задачи"></textarea>
+                        <div class="form-row">
+                            <input type="text" id="newTopic" placeholder="Тема">
+                            <input type="number" id="newDifficulty" placeholder="Сложность (1-10)" min="1" max="10">
+                            <input type="text" id="newAnswer" placeholder="Правильный ответ">
+                        </div>
+                        <textarea id="newSolution" placeholder="Решение"></textarea>
+                        <div class="form-row">
+                            <button onclick="addProblem()">Сохранить</button>
+                            <button onclick="hideAddProblemForm()">Отмена</button>
+                        </div>
+                    </div>
+                    <div id="importForm" style="display:none; margin-top:20px;">
+                        <input type="file" id="csvFile" accept=".csv">
+                        <button onclick="importProblems()">Импортировать</button>
+                        <div id="importStatus"></div>
+                    </div>
+                    <div id="problemsTable"></div>
+                </div>
+
+                <div id="adminUsers" class="admin-tab" style="display:none;">
+                    <div class="admin-toolbar">
+                        <button onclick="loadAdminUsers()">Обновить</button>
+                    </div>
+                    <div id="usersTable"></div>
+                </div>
+
+                <div id="adminMatches" class="admin-tab" style="display:none;">
+                    <div id="matchesTable"></div>
+                </div>
+
+                <div id="adminImport" class="admin-tab" style="display:none;">
+                    <div class="import-section">
+                        <h4>Импорт задач</h4>
+                        <select id="importSource">
+                            <option value="csv">CSV файл</option>
+                        </select>
+                        <div id="importOptions"></div>
+                    </div>
+                    <div class="export-section">
+                        <h4>Экспорт данных</h4>
+                        <button onclick="exportProblems()">Экспорт задач</button>
+                    </div>
+                </div>
+
+                <div id="adminSystem" class="admin-tab" style="display:none;">
+                    <div class="system-controls">
+                        <h4>Управление системой</h4>
+                        <button onclick="loadSystemLogs()">Обновить логи</button>
+                    </div>
+                    <div id="systemLogs"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="https://cdn.socket.io/4.5.0/socket.io.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
